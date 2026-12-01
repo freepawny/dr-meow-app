@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ServiceRequest;
 use App\Models\Service;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
 class ServiceController extends Controller
@@ -31,16 +31,9 @@ class ServiceController extends Controller
         return $this->success($service, 'Service retrieved successfully');
     }
 
-    public function store(Request $request): JsonResponse
+    public function store(ServiceRequest $request): JsonResponse
     {
-
-        $validator = Validator::make($request->all(), $this->rules());
-
-        if ($validator->fails()) {
-            return $this->error('Validation error', 422, $validator->errors()->toArray());
-        }
-
-        $data = $this->mapData($validator->validated(), true);
+        $data = $this->mapData($request->validated(), true);
         if (empty($data['id'])) {
             $slug = Str::slug($data['name']);
             $data['id'] = $slug !== '' ? $slug : ('service-'.Str::random(6));
@@ -50,19 +43,14 @@ class ServiceController extends Controller
         return $this->success($service, 'Service created successfully', 201);
     }
 
-    public function update(Request $request, string $id): JsonResponse
+    public function update(ServiceRequest $request, string $id): JsonResponse
     {
         $service = Service::find($id);
         if (! $service) {
             return $this->error('Service not found', 404);
         }
-        $validator = Validator::make($request->all(), $this->rules());
 
-        if ($validator->fails()) {
-            return $this->error('Validation error', 422, $validator->errors()->toArray());
-        }
-
-        $service->update($this->mapData($validator->validated(), false));
+        $service->update($this->mapData($request->validated(), false));
 
         return $this->success($service, 'Service updated successfully');
     }
@@ -76,23 +64,6 @@ class ServiceController extends Controller
         $service->delete();
 
         return $this->success(null, 'Service deleted successfully');
-    }
-
-    private function rules(): array
-    {
-        return [
-            'name' => 'required|string|max:100',
-            'category' => 'required|in:grooming,hotel,clinic,styling',
-            'price' => 'required|numeric|min:0',
-            'duration_minutes' => 'nullable|integer|min:15',
-            'is_active' => 'boolean',
-            'id' => 'nullable|string|max:100',
-            'badge_label' => 'nullable|string|max:100',
-            'description' => 'nullable|string',
-            'is_popular' => 'boolean',
-            'tier_prices' => 'nullable|array',
-            'features' => 'nullable|array',
-        ];
     }
 
     private function mapData(array $validated, bool $isCreate): array

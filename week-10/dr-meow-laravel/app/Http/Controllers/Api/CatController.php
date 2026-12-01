@@ -3,10 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\CatRequest;
 use App\Models\Cat;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
 class CatController extends Controller
@@ -26,15 +25,9 @@ class CatController extends Controller
         return $this->success($cat, 'Cat retrieved successfully');
     }
 
-    public function store(Request $request): JsonResponse
+    public function store(CatRequest $request): JsonResponse
     {
-        $validator = Validator::make($request->all(), $this->rules());
-
-        if ($validator->fails()) {
-            return $this->error('Validation error', 422, $validator->errors()->toArray());
-        }
-
-        $data = $this->mapData($validator->validated(), true);
+        $data = $this->mapData($request->validated(), true);
 
         if (empty($data['cat_id'])) {
             $data['cat_id'] = 'CAT-'.strtoupper(Str::random(8));
@@ -45,20 +38,14 @@ class CatController extends Controller
         return $this->success($cat, 'Cat created successfully', 201);
     }
 
-    public function update(Request $request, string $id): JsonResponse
+    public function update(CatRequest $request, string $id): JsonResponse
     {
         $cat = Cat::find($id);
         if (! $cat) {
             return $this->error('Cat not found', 404);
         }
 
-        $validator = Validator::make($request->all(), $this->rules());
-
-        if ($validator->fails()) {
-            return $this->error('Validation error', 422, $validator->errors()->toArray());
-        }
-
-        $cat->update($this->mapData($validator->validated(), false));
+        $cat->update($this->mapData($request->validated(), false));
 
         return $this->success($cat, 'Cat updated successfully');
     }
@@ -72,22 +59,6 @@ class CatController extends Controller
         $cat->delete();
 
         return $this->success(null, 'Cat deleted successfully');
-    }
-
-    private function rules(): array
-    {
-        return [
-            'customer_id' => 'required|exists:customers,customer_id',
-            'name' => 'required|string|max:50',
-            'breed' => 'nullable|string|max:50',
-            'age_years' => 'nullable|numeric|min:0',
-            'weight_kg' => 'nullable|numeric|min:0',
-            'cat_id' => 'nullable|string|max:100',
-            'vital_temperature' => 'nullable|numeric',
-            'tempramen' => 'nullable|string|max:50',
-            'medical_history' => 'nullable|string',
-            'last_picture' => 'nullable|string|max:255',
-        ];
     }
 
     private function mapData(array $validated, bool $isCreate): array

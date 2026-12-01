@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('reservations', function (Blueprint $table) {
-            $table->string('reservation_id')->primary(); // contoh: 'RES-001'
+            $table->string('reservation_id')->primary(); 
             $table->string('service_id');
             $table->string('customer_id');
             $table->string('cat_id');

@@ -2,7 +2,7 @@
 
 **Proyek:** Dr. Meow Application (`dr-meow-laravel`)  
 **Fokus Sprint:** *Build Secure API (JWT Authentication)*  
-**Referensi:** [LANGKAH-PERTEMUAN-11.md](./LANGKAH-PERTEMUAN-11.md) & [target-per-pertemuan.md](../../target-per-pertemuan.md)
+**Referensi:** [LANGKAH-PERTEMUAN-11.md](./LANGKAH-PERTEMUAN-11.md) & [target-per-pertemuan.md](../../docs/target-per-pertemuan.md)
 
 ---
 

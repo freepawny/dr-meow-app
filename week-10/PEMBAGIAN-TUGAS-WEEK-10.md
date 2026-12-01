@@ -159,7 +159,7 @@ if ($validator->fails()) {
      ```
    - Anggota 2:
      ```bash
-     git checkout -b feat/week-10-reservations
+     git checkout -b feat/week-10-reservations  
      ```
 2. **Commit Rutin:**
    - Contoh pesan commit Anggota 1:

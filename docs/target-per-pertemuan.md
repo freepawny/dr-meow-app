@@ -64,6 +64,24 @@
 - Pemisahan alur logika CRUD ke dalam **`Controller`** dengan _method_ standar (`index`, `create`, `store`, `edit`, `update`, `destroy`) untuk menerima dan memproses `Request` pengguna.
 - Konfigurasi _Routing_ pada `routes/web.php` dan `routes/api.php` menggunakan HTTP Method yang sesuai (`GET`, `POST`, `PUT`/`PATCH`, `DELETE`).
 - Implementasi aturan validasi input (`$request->validate`) seperti `required` dan `max` pada proses tambah maupun ubah data untuk mencegah penyimpanan data yang tidak valid.
-- Pembangunan endpoint **RESTful API** (`/api/programs`) yang mengembalikan respon berformat JSON beserta _HTTP Status Code_ yang tepat (`200`, `201`, `400`, `404`, `422`, `500`).
+- Pembangunan endpoint **RESTful API** (`/api/...`) yang mengembalikan respon berformat JSON beserta _HTTP Status Code_ yang tepat (`200`, `201`, `400`, `404`, `422`, `500`).
 - Pengujian seluruh _endpoint_ API (CRUD dan skenario _validation error_) menggunakan Postman atau Insomnia.
 - Riwayat _commit & push_ implementasi _Controller, Routing, Validation,_ dan _REST API_ ke repositori GitHub.
+
+## **Pertemuan 11: Sprint 09 – Build Secure PresidentKu API (JWT Authentication)**
+
+- Pemahaman konsep dasar _authentication_, perbedaan _session_ vs _token_, serta struktur dan fungsi _JSON Web Token_ (JWT) untuk mengamankan REST API aplikasi.
+- Implementasi _endpoint_ autentikasi login (`POST /api/login`) pada Laravel yang memverifikasi kredensial pengguna (_email_ & _password_), membuat JWT, dan mengembalikannya dalam format JSON (`access_token` dan `token_type: bearer`).
+- Penerapan _JWT middleware_ dan _protected route_ pada _endpoint_ API aplikasi (seperti `/api/...` beserta operasi `GET`, `POST`, `PUT`, `DELETE`) agar memverifikasi token pada _header_ `Authorization: Bearer <token>`.
+- Penanganan akses _protected API_ dengan perilaku yang sesuai: token valid diterima dan mengakses _resource_, sedangkan _request_ tanpa token atau dengan token tidak valid ditolak dengan status `401 Unauthorized`.
+- Pengujian menyeluruh alur login dan akses _protected endpoint_ (skenario _login_ valid/gagal, _valid token_, _no token_, dan _invalid token_) menggunakan Postman atau Insomnia serta kesiapan demo autentikasi JWT.
+- Riwayat _commit & push_ implementasi autentikasi JWT dan pengamanan _API_ ke repositori GitHub.
+
+## **Pertemuan 12: Sprint 10 – File Management (File Storage & File Upload)**
+
+- Pemahaman konsep _file upload_ dan pemisahan tanggung jawab antara **database** (menyimpan metadata dan _path_ relatif) dengan **file storage** (menyimpan file fisik pada _storage disk_ Laravel).
+- Penambahan kolom `image` (`nullable`) pada tabel database melalui _migration_ serta penyesuaian pada _Eloquent Model_ agar _path_ file dapat disimpan.
+- Pembuatan form input file (`multipart/form-data`), penerimaan file di `Controller` melalui `$request->file('image')`, penyimpanan file fisik ke disk `public` menggunakan `->store(..., 'public')`, dan penyimpanan _path_ file ke database.
+- Penerapan aturan validasi file pada _request_ (`$request->validate`) seperti `required|image|max:2048` untuk menolak _request_ tanpa file, file selain gambar, atau file melebihi batas ukuran 2048 KB.
+- Konfigurasi _symbolic link_ (`php artisan storage:link`) antara `public/storage` dan `storage/app/public`, serta penampilan gambar pada halaman (_Blade view_) menggunakan `asset('storage/' . ...)` agar dapat diakses dari browser.
+- Pengujian alur _end-to-end_ fitur _file management_ (upload, validasi, penyimpanan di _storage_, pencatatan _path_ di database, hingga tampil di halaman) dengan memastikan CRUD sebelumnya tetap berjalan, serta riwayat _commit & push_ ke repositori GitHub.

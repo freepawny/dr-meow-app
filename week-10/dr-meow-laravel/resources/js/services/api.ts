@@ -12,7 +12,7 @@ const API_BASE_URL =
  */
 export async function apiRequest<T>(
     endpoint: string,
-    options: RequestInit = {}
+    options: RequestInit = {},
 ): Promise<ApiResponse<T>> {
     const url = `${API_BASE_URL.replace(/\/+$/, "")}/${endpoint.replace(/^\/+/, "")}`;
 
@@ -22,8 +22,8 @@ export async function apiRequest<T>(
             headers: {
                 Accept: "application/json",
                 ...(options.body ? { "Content-Type": "application/json" } : {}),
-                ...options.headers
-            }
+                ...options.headers,
+            },
         });
 
         const result: ApiResponse<T> = await response.json();
@@ -39,6 +39,9 @@ export async function apiRequest<T>(
         if (err instanceof Error) {
             throw err;
         }
-        throw new Error("Terjadi kesalahan jaringan atau server tidak merespons.", { cause: err });
+        throw new Error(
+            "Terjadi kesalahan jaringan atau server tidak merespons.",
+            { cause: err },
+        );
     }
 }

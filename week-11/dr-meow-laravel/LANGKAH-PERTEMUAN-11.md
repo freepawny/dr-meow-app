@@ -1,6 +1,6 @@
 # Langkah-Langkah Mencapai Target Pertemuan 11: Sprint 09 – Build Secure API (JWT Authentication)
 
-Panduan ini disusun berdasarkan [target-per-pertemuan.md](../../target-per-pertemuan.md) untuk **Pertemuan 11 (Sprint 09)** dan disesuaikan dengan struktur proyek Laravel `dr-meow-laravel` saat ini.
+Panduan ini disusun berdasarkan [target-per-pertemuan.md](../../docs/target-per-pertemuan.md) untuk **Pertemuan 11 (Sprint 09)** dan disesuaikan dengan struktur proyek Laravel `dr-meow-laravel` saat ini.
 
 ---
 
