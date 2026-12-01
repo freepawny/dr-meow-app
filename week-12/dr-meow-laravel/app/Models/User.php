@@ -26,7 +26,7 @@ class User extends Authenticatable implements JWTSubject
     }
 
     public function getJWTIdentifier(): mixed
-    {   
+    {
         return $this->getKey();
     }
 

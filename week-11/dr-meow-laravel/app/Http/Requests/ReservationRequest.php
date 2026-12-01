@@ -2,11 +2,11 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
-use Illuminate\Contracts\Validation\Validator;
-use Illuminate\Http\Exceptions\HttpResponseException;
 use App\Traits\ApiResponse;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Validation\Rule;
 
 class ReservationRequest extends FormRequest
 {
@@ -45,11 +45,11 @@ class ReservationRequest extends FormRequest
                 'string',
             ],
 
-            'work_status'     => ['sometimes', 'required', 'string'],
+            'work_status' => ['sometimes', 'required', 'string'],
             'notification_h1' => ['sometimes', 'boolean'],
-            'total_bill'      => ['sometimes', 'integer', 'min:0'],
-            'paymen_status'   => ['sometimes', 'string'],
-            'before_after'    => ['nullable', 'array'],
+            'total_bill' => ['sometimes', 'integer', 'min:0'],
+            'paymen_status' => ['sometimes', 'string'],
+            'before_after' => ['nullable', 'array'],
         ];
     }
 

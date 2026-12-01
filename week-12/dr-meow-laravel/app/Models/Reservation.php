@@ -8,7 +8,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Reservation extends Model
 {
     protected $primaryKey = 'reservation_id';
+
     public $incrementing = false;
+
     protected $keyType = 'string';
 
     protected $fillable = [

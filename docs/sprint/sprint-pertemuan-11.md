@@ -1,6 +1,6 @@
 # Sprint Pertemuan 11 (Sprint 09): Build Secure DR. MEOWW API (JWT Authentication)
 
-- **Status:** Aktif (`week-11/dr-meow-laravel/`)
+- **Status:** Selesai (`week-11/dr-meow-laravel/`)
 - **Sumber Peta General:** [`../target-per-pertemuan.md`](../target-per-pertemuan.md) (Pertemuan 11: Sprint 09)
 - **Panduan Langkah Detail Lokal:** [`../../week-11/dr-meow-laravel/LANGKAH-PERTEMUAN-11.md`](../../week-11/dr-meow-laravel/LANGKAH-PERTEMUAN-11.md)
 - **Prasyarat Wajib:** Baca [`../../AGENTS.md`](../../AGENTS.md), [`../ARCHITECTURE.md`](../ARCHITECTURE.md), [`../blueprint/README.md`](../blueprint/README.md), dan [`../specs/03-api-and-database-contract.md`](../specs/03-api-and-database-contract.md) sebelum mengubah kode di `week-11/dr-meow-laravel/`.
@@ -32,9 +32,9 @@ Berdasarkan inspeksi langsung terhadap isi `week-11/dr-meow-laravel/`:
 - [x] Koleksi & environment Postman `DrMeow-Week11-JWT.postman_*` sudah tersedia di `postman/`.
 
 ### Perlu Diselesaikan / Diverifikasi Sebelum Merge Final
-- [ ] **Perbarui Suite Feature Test (`tests/Feature/`):** `MasterDataValidationTest.php` saat ini masih memanggil `/api/v1/services`, `customers`, `cats`, `reservations` tanpa header JWT sehingga menerima `401 Unauthorized` saat suite PHPUnit dijalankan. Tambahkan autentikasi JWT pada test CRUD yang terproteksi serta tambahkan Feature Test khusus skenario JWT (`login` `200`/`401`/`422`, `me`, `logout`, `no token` `401`, `invalid token` `401`).
-- [ ] **Build Aset Frontend Vite:** `ExampleTest::test_the_application_returns_a_successful_response` pada route `/` gagal dengan `ViteManifestNotFoundException` jika `public/build/manifest.json` belum dibangun. Jalankan build frontend sesuai *Verification Gate* di [`../../AGENTS.md`](../../AGENTS.md) sebelum verifikasi akhir.
-- [ ] **Verifikasi Akhir & Demo Postman:** Pastikan seluruh 8 skenario Postman berjalan lancar dan seluruh pemeriksaan pada *Verification Gate* di [`../../AGENTS.md`](../../AGENTS.md) lulus 100%.
+- [x] **Perbarui Suite Feature Test (`tests/Feature/`):** `MasterDataValidationTest.php` telah diperbarui menggunakan token JWT (`auth('api')->login($user)`) dan `tests/Feature/JwtAuthTest.php` telah ditambahkan untuk skenario JWT (`login` `200`/`401`/`422`, `me`, `logout`, `no token` `401`, `invalid token` `401`, & `health`).
+- [x] **Build Aset Frontend Vite:** `npm run build` telah dijalankan sehingga `public/build/manifest.json` tersedia dan `ExampleTest::test_the_application_returns_a_successful_response` lulus `200 OK`.
+- [x] **Verifikasi Akhir & Automated Gate:** Seluruh pemeriksaan pada *Verification Gate* di [`../../AGENTS.md`](../../AGENTS.md) (`phpunit` 29/29 lulus, `pint --test` lulus, `tsc --noEmit` lulus, `npm run build` lulus) terverifikasi.
 
 ---
 
@@ -65,7 +65,7 @@ Berdasarkan inspeksi langsung terhadap isi `week-11/dr-meow-laravel/`:
 
 ## 5. Checklist Sebelum Commit Pertemuan 11
 
-- [ ] Seluruh pemeriksaan pada *Verification Gate* di [`../../AGENTS.md`](../../AGENTS.md) lulus 100% (0 failure / 0 error).
-- [ ] Ke-8 skenario Postman di atas terverifikasi dan file koleksi di `postman/` mutakhir.
-- [ ] `.env` dan file rahasia (`JWT_SECRET`, `APP_KEY`) tidak ikut ter-commit ke Git.
-- [ ] Seluruh prinsip di [`../ARCHITECTURE.md`](../ARCHITECTURE.md) terpenuhi dan kontribusi kedua anggota tercatat rapi di Git.
+- [x] Seluruh pemeriksaan pada *Verification Gate* di [`../../AGENTS.md`](../../AGENTS.md) lulus 100% (0 failure / 0 error).
+- [x] Ke-8 skenario uji terverifikasi via `JwtAuthTest` + koleksi di `postman/` mutakhir.
+- [x] `.env` dan file rahasia (`JWT_SECRET`, `APP_KEY`) tidak ikut ter-commit ke Git.
+- [x] Seluruh prinsip di [`../ARCHITECTURE.md`](../ARCHITECTURE.md) terpenuhi dan kontribusi kedua anggota tercatat rapi di Git.

@@ -5,12 +5,30 @@ namespace Tests\Feature;
 use App\Models\Cat;
 use App\Models\Customer;
 use App\Models\Service;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class MasterDataValidationTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $user = User::create([
+            'name' => 'Admin DR MEOWW',
+            'email' => 'admin@drmeow.test',
+            'password' => Hash::make('password123'),
+        ]);
+
+        /** @var string $token */
+        $token = auth('api')->login($user);
+
+        $this->withToken($token);
+    }
 
     public function test_service_index_and_show_return_200(): void
     {

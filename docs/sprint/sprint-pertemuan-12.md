@@ -1,6 +1,6 @@
 # Sprint Pertemuan 12 (Sprint 10): File Management (File Storage & File Upload)
 
-- **Status:** Disiapkan (`week-12/dr-meow-laravel/` — siapkan *snapshot* baru dari `week-11/dr-meow-laravel/` saat mulai pengerjaan)
+- **Status:** Aktif (`week-12/dr-meow-laravel/`)
 - **Sumber Peta General:** [`../target-per-pertemuan.md`](../target-per-pertemuan.md) (Pertemuan 12: Sprint 10)
 - **Sumber Modul Referensi:** [`../../modul/week12.html`](../../modul/week12.html) (Pertemuan 12 — File Storage & File Upload)
 - **Prasyarat Wajib:** Baca [`../../AGENTS.md`](../../AGENTS.md), [`../ARCHITECTURE.md`](../ARCHITECTURE.md), [`../blueprint/README.md`](../blueprint/README.md), dan [`../specs/03-api-and-database-contract.md`](../specs/03-api-and-database-contract.md) sebelum mengubah kode di `week-12/dr-meow-laravel/`.
