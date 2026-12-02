@@ -16,6 +16,7 @@ class Service extends Model
         'name',
         'badge_label',
         'description',
+        'image',
         'is_popular',
         'base_price',
         'tier_prices',
@@ -32,6 +33,15 @@ class Service extends Model
         'tier_prices' => 'array',
         'features' => 'array',
     ];
+
+    protected $appends = ['image_url'];
+
+    public function getImageUrlAttribute(): ?string
+    {
+        return $this->image
+            ? asset('storage/'.ltrim($this->image, '/'))
+            : null;
+    }
 
     public function reservations(): HasMany
     {
