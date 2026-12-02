@@ -11,8 +11,8 @@ export interface ApiResponse<T> {
     message: string;
     /** Returned payload data. */
     data: T;
-    /** List of error messages or validation error map. */
-    errors: string[] | Record<string, string>;
+    /** List of error messages or Laravel validation error map. */
+    errors: string[] | Record<string, string | string[]>;
 }
 
 /* ==========================================================================
@@ -26,6 +26,8 @@ export interface BackendService {
     id: string;
     /** Display name of the service. */
     name: string;
+    /** Service category (grooming, hotel, clinic, styling). */
+    category?: string;
     /** Highlight badge text for the service. */
     badge_label: string;
     /** Clinical service description. */
@@ -34,18 +36,29 @@ export interface BackendService {
     is_popular: boolean;
     /** Default base price in IDR. */
     base_price: number;
+    /** Optional service duration in minutes. */
+    duration_minutes?: number | null;
     /** Optional weight-tiered pricing lookup map. */
     tier_prices?: Record<string, number>;
     /** Included clinical feature checklist. */
     features: string[];
     /** Active status flag. */
     is_active?: boolean;
+    /** Relative storage path on disk `public` (e.g. "services/abc123.jpg"). */
+    image?: string | null;
+    /** Public URL for displaying the uploaded service image. */
+    image_url?: string | null;
 }
 
 /**
  * Payload for creating or updating a service.
  */
-export type ServiceInput = Partial<BackendService>;
+export interface ServiceInput extends Omit<Partial<BackendService>, "image"> {
+    /** Price field expected by backend ServiceRequest validation. */
+    price?: number;
+    /** Uploaded image file or existing image path. */
+    image?: File | string | null;
+}
 
 /* ==========================================================================
    CUSTOMER ENTITY TYPES
