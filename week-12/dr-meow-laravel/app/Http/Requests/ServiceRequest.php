@@ -16,10 +16,18 @@ class ServiceRequest extends FormRequest
 
     public function rules(): array
     {
+
+        $isUpdate = $this->isMethod('put') || $this->isMethod('patch');
+
         return [
             'name' => ['required', 'string', 'max:100'],
             'category' => ['required', 'in:grooming,hotel,clinic,styling'],
             'price' => ['required', 'numeric', 'min:0'],
+            'image' => [
+                $isUpdate ? 'nullable' : 'required',
+                'image',
+                'max:2048',
+            ],
             'duration_minutes' => ['nullable', 'integer', 'min:15'],
             'is_active' => ['boolean'],
             'id' => ['nullable', 'string', 'max:100'],
