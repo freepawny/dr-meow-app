@@ -1,0 +1,365 @@
+{
+    "info": {
+        "name": "Dr Meow Week12 - File Upload & Storage",
+        "description": "Koleksi 8 skenario uji wajib Pertemuan 12 (Sprint 10): File Storage & File Upload pada resource Services.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "00. Auth - Login Admin (Get JWT)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                            "const json = pm.response.json();",
+                            "if (json.access_token) { pm.environment.set('token', json.access_token); }"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    { "key": "Accept", "value": "application/json" },
+                    { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"email\": \"admin@drmeow.test\",\n  \"password\": \"password123\"\n}"
+                },
+                "url": "{{base_url}}/api/login"
+            }
+        },
+        {
+            "name": "01. Upload Gambar Valid (201 Created)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test('Status 201 Created', function () { pm.response.to.have.status(201); });",
+                            "const json = pm.response.json();",
+                            "pm.test('Has image path and image_url', function () {",
+                            "  pm.expect(json.data.image).to.include('services/');",
+                            "  pm.expect(json.data.image_url).to.include('/storage/services/');",
+                            "});",
+                            "if (json.data && json.data.id) { pm.environment.set('service_id', json.data.id); }",
+                            "if (json.data && json.data.image_url) { pm.environment.set('image_url', json.data.image_url); }"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    { "key": "Accept", "value": "application/json" },
+                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "name",
+                            "value": "Grooming Spa Demo",
+                            "type": "text"
+                        },
+                        {
+                            "key": "category",
+                            "value": "grooming",
+                            "type": "text"
+                        },
+                        { "key": "price", "value": "65000", "type": "text" },
+                        {
+                            "key": "description",
+                            "value": "Layanan grooming dengan gambar valid <= 2MB",
+                            "type": "text"
+                        },
+                        { "key": "image", "type": "file", "src": "" }
+                    ]
+                },
+                "url": "{{base_url}}/api/v1/services"
+            }
+        },
+        {
+            "name": "02. Validasi Gagal - Tanpa File (422)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test('Status 422 Unprocessable Content', function () { pm.response.to.have.status(422); });",
+                            "pm.test('Error on image field', function () { pm.expect(pm.response.json().errors).to.have.property('image'); });"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    { "key": "Accept", "value": "application/json" },
+                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "name",
+                            "value": "Tanpa Gambar",
+                            "type": "text"
+                        },
+                        {
+                            "key": "category",
+                            "value": "grooming",
+                            "type": "text"
+                        },
+                        { "key": "price", "value": "55000", "type": "text" }
+                    ]
+                },
+                "url": "{{base_url}}/api/v1/services"
+            }
+        },
+        {
+            "name": "03. Validasi Gagal - Bukan Gambar (.pdf/.txt) (422)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test('Status 422 Unprocessable Content', function () { pm.response.to.have.status(422); });",
+                            "pm.test('Error on image field', function () { pm.expect(pm.response.json().errors).to.have.property('image'); });"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    { "key": "Accept", "value": "application/json" },
+                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "name",
+                            "value": "File Non Gambar",
+                            "type": "text"
+                        },
+                        {
+                            "key": "category",
+                            "value": "grooming",
+                            "type": "text"
+                        },
+                        { "key": "price", "value": "55000", "type": "text" },
+                        { "key": "image", "type": "file", "src": "" }
+                    ]
+                },
+                "url": "{{base_url}}/api/v1/services"
+            }
+        },
+        {
+            "name": "04. Validasi Gagal - Ukuran > 2048 KB (422)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test('Status 422 Unprocessable Content', function () { pm.response.to.have.status(422); });",
+                            "pm.test('Error on image field', function () { pm.expect(pm.response.json().errors).to.have.property('image'); });"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    { "key": "Accept", "value": "application/json" },
+                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "name",
+                            "value": "Gambar Terlalu Besar",
+                            "type": "text"
+                        },
+                        {
+                            "key": "category",
+                            "value": "grooming",
+                            "type": "text"
+                        },
+                        { "key": "price", "value": "55000", "type": "text" },
+                        { "key": "image", "type": "file", "src": "" }
+                    ]
+                },
+                "url": "{{base_url}}/api/v1/services"
+            }
+        },
+        {
+            "name": "05. Akses File Publik via Storage Link (200 OK)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test('Image accessible publicly (200 OK)', function () { pm.response.to.have.status(200); });"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": "{{image_url}}"
+            }
+        },
+        {
+            "name": "06a. Update Layanan Tanpa Ganti Gambar (200 OK)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                            "pm.test('Existing image preserved', function () { pm.expect(pm.response.json().data.image).to.include('services/'); });"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    { "key": "Accept", "value": "application/json" },
+                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        { "key": "_method", "value": "PUT", "type": "text" },
+                        {
+                            "key": "name",
+                            "value": "Grooming Spa Updated",
+                            "type": "text"
+                        },
+                        {
+                            "key": "category",
+                            "value": "clinic",
+                            "type": "text"
+                        },
+                        { "key": "price", "value": "75000", "type": "text" }
+                    ]
+                },
+                "url": "{{base_url}}/api/v1/services/{{service_id}}"
+            }
+        },
+        {
+            "name": "06b. Update Layanan Dengan Gambar Baru (200 OK)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                            "const json = pm.response.json();",
+                            "if (json.data && json.data.image_url) { pm.environment.set('image_url', json.data.image_url); }"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    { "key": "Accept", "value": "application/json" },
+                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        { "key": "_method", "value": "PUT", "type": "text" },
+                        {
+                            "key": "name",
+                            "value": "Grooming Spa New Photo",
+                            "type": "text"
+                        },
+                        {
+                            "key": "category",
+                            "value": "styling",
+                            "type": "text"
+                        },
+                        { "key": "price", "value": "80000", "type": "text" },
+                        { "key": "image", "type": "file", "src": "" }
+                    ]
+                },
+                "url": "{{base_url}}/api/v1/services/{{service_id}}"
+            }
+        },
+        {
+            "name": "07. Hapus Layanan & File Fisik (200 OK)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    { "key": "Accept", "value": "application/json" },
+                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "url": "{{base_url}}/api/v1/services/{{service_id}}"
+            }
+        },
+        {
+            "name": "08. Regresi Proteksi JWT Tanpa Token (401)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test('Status 401 Unauthorized', function () { pm.response.to.have.status(401); });"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [{ "key": "Accept", "value": "application/json" }],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "name",
+                            "value": "Unauthorized Service",
+                            "type": "text"
+                        },
+                        {
+                            "key": "category",
+                            "value": "grooming",
+                            "type": "text"
+                        },
+                        { "key": "price", "value": "50000", "type": "text" }
+                    ]
+                },
+                "url": "{{base_url}}/api/v1/services"
+            }
+        }
+    ]
+}

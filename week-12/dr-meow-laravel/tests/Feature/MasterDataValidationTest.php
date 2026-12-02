@@ -7,8 +7,9 @@ use App\Models\Customer;
 use App\Models\Service;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
-use Tests\TestCase;
+use Illuminate\Support\Facades\Storage;
 
 class MasterDataValidationTest extends TestCase
 {
@@ -50,12 +51,15 @@ class MasterDataValidationTest extends TestCase
 
     public function test_service_store_valid_returns_201_and_maps_fields(): void
     {
+        Storage::fake('public');
+
         $this->postJson('/api/v1/services', [
             'name' => 'Hotel Test',
             'category' => 'hotel',
             'price' => 75000,
             'duration_minutes' => 45,
             'is_active' => true,
+            'image' => UploadedFile::fake()->image('hotel-test.jpg'),
         ])->assertStatus(201)->assertJsonPath('success', true);
 
         $this->assertDatabaseHas('services', [
