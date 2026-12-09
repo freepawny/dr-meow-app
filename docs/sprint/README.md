@@ -19,7 +19,7 @@ Folder ini mengelola alur sprint mingguan **tim 2 anggota** yang diturunkan dari
 | **Pertemuan 10 (Sprint 08)** | `[x]` Selesai | `week-10/dr-meow-laravel/` | *(Catatan historis di `week-10/`)* | [`week-10/PEMBAGIAN-TUGAS-WEEK-10.md`](../../week-10/PEMBAGIAN-TUGAS-WEEK-10.md) | Controller standar, Routing RESTful, `FormRequest` validation (`422`), & uji Postman. |
 | **Pertemuan 11 (Sprint 09)** | `[x]` Selesai | `week-11/dr-meow-laravel/` | [`sprint-pertemuan-11.md`](./sprint-pertemuan-11.md) | [`pembagian-pertemuan-11.md`](./pembagian-pertemuan-11.md) | **Build Secure API (JWT Authentication):** `POST /api/login`, guard `auth:api`, JSON `401`, & pengujian Postman/PHPUnit. |
 | **Pertemuan 12 (Sprint 10)** | `[x]` Selesai | `week-12/dr-meow-laravel/` | [`sprint-pertemuan-12.md`](./sprint-pertemuan-12.md) | [`pembagian-pertemuan-12.md`](./pembagian-pertemuan-12.md) | **File Management (File Storage & File Upload):** migration `image`, upload `multipart/form-data`, validasi `required\|image\|max:2048`, `storage:link`, & tampilan gambar. |
-| **Pertemuan 13+ (Lanjutan)** | `[ ]` Belum Tersedia | `week-13/` *(menyusul)* | `sprint-pertemuan-13.md` *(menyusul)* | `pembagian-pertemuan-13.md` *(menyusul)* | Integrasi lanjutan, testing menyeluruh, atau persiapan rilis/demo akhir. |
+| **Pertemuan 13 (Sprint 11)** | `[x]` Selesai | `week-13/dr-meow-laravel/` | [`sprint-pertemuan-13.md`](./sprint-pertemuan-13.md) | [`pembagian-pertemuan-13.md`](./pembagian-pertemuan-13.md) | **CORS & API Integration:** konfigurasi `config/cors.php`, konsumsi GET API, integrasi CRUD & `FormData` ke React frontend, serta autentikasi JWT `Bearer`. |
 
 ---
 

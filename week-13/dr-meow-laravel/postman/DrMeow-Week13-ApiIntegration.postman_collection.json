@@ -1,0 +1,232 @@
+{
+    "info": {
+        "name": "Dr Meow Week 13 - CORS & API Integration",
+        "description": "Koleksi 8 skenario uji wajib Pertemuan 13 (Sprint 11): CORS Preflight & Origin, JWT Login, serta integrasi CRUD (GET, POST, PUT, DELETE) untuk Services.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "01. CORS Preflight - Allowed Origin (OPTIONS)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test('Status 204 No Content', function () { pm.response.to.have.status(204); });",
+                            "pm.test('Access-Control-Allow-Origin matches frontend_origin', function () {",
+                            "  pm.expect(pm.response.headers.get('Access-Control-Allow-Origin')).to.eql(pm.environment.get('frontend_origin'));",
+                            "});"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "OPTIONS",
+                "header": [
+                    { "key": "Origin", "value": "{{frontend_origin}}" },
+                    { "key": "Access-Control-Request-Method", "value": "POST" },
+                    { "key": "Access-Control-Request-Headers", "value": "Authorization, Content-Type" }
+                ],
+                "url": "{{base_url}}/api/v1/services"
+            }
+        },
+        {
+            "name": "02. CORS Disallowed Origin (GET Health)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                            "pm.test('Untrusted origin not allowed', function () {",
+                            "  pm.expect(pm.response.headers.get('Access-Control-Allow-Origin')).to.not.eql('http://evil.example.com');",
+                            "});"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "GET",
+                "header": [
+                    { "key": "Origin", "value": "http://evil.example.com" },
+                    { "key": "Accept", "value": "application/json" }
+                ],
+                "url": "{{base_url}}/api/v1/health"
+            }
+        },
+        {
+            "name": "03. JWT Login Cross-Origin (POST /api/login)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                            "pm.test('CORS header present', function () {",
+                            "  pm.expect(pm.response.headers.get('Access-Control-Allow-Origin')).to.eql(pm.environment.get('frontend_origin'));",
+                            "});",
+                            "const json = pm.response.json();",
+                            "if (json.access_token) { pm.environment.set('token', json.access_token); }"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    { "key": "Origin", "value": "{{frontend_origin}}" },
+                    { "key": "Accept", "value": "application/json" },
+                    { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"email\": \"admin@drmeow.test\",\n  \"password\": \"password123\"\n}"
+                },
+                "url": "{{base_url}}/api/login"
+            }
+        },
+        {
+            "name": "04. Consume GET Services Cross-Origin (200 OK)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                            "pm.test('Returns data array', function () { pm.expect(pm.response.json().data).to.be.an('array'); });"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "GET",
+                "header": [
+                    { "key": "Origin", "value": "{{frontend_origin}}" },
+                    { "key": "Accept", "value": "application/json" },
+                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "url": "{{base_url}}/api/v1/services"
+            }
+        },
+        {
+            "name": "05. Create Service via FormData Cross-Origin (201 Created)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test('Status 201 Created', function () { pm.response.to.have.status(201); });",
+                            "const json = pm.response.json();",
+                            "if (json.data && json.data.id) { pm.environment.set('service_id', json.data.id); }"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    { "key": "Origin", "value": "{{frontend_origin}}" },
+                    { "key": "Accept", "value": "application/json" },
+                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        { "key": "name", "value": "Week 13 API Service", "type": "text" },
+                        { "key": "category", "value": "grooming", "type": "text" },
+                        { "key": "price", "value": "75000", "type": "text" },
+                        { "key": "description", "value": "Integrasi POST FormData lintas origin", "type": "text" },
+                        { "key": "image", "type": "file", "src": "" }
+                    ]
+                },
+                "url": "{{base_url}}/api/v1/services"
+            }
+        },
+        {
+            "name": "06. Update Service via _method=PUT Cross-Origin (200 OK)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                            "pm.test('Name updated', function () { pm.expect(pm.response.json().data.name).to.eql('Week 13 API Service Updated'); });"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    { "key": "Origin", "value": "{{frontend_origin}}" },
+                    { "key": "Accept", "value": "application/json" },
+                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        { "key": "_method", "value": "PUT", "type": "text" },
+                        { "key": "name", "value": "Week 13 API Service Updated", "type": "text" },
+                        { "key": "category", "value": "clinic", "type": "text" },
+                        { "key": "price", "value": "85000", "type": "text" }
+                    ]
+                },
+                "url": "{{base_url}}/api/v1/services/{{service_id}}"
+            }
+        },
+        {
+            "name": "07. Delete Service Cross-Origin (200 OK)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    { "key": "Origin", "value": "{{frontend_origin}}" },
+                    { "key": "Accept", "value": "application/json" },
+                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "url": "{{base_url}}/api/v1/services/{{service_id}}"
+            }
+        },
+        {
+            "name": "08. Protected API Tanpa JWT Cross-Origin (401)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test('Status 401 Unauthorized', function () { pm.response.to.have.status(401); });",
+                            "pm.test('CORS header still present on 401', function () {",
+                            "  pm.expect(pm.response.headers.get('Access-Control-Allow-Origin')).to.eql(pm.environment.get('frontend_origin'));",
+                            "});"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "GET",
+                "header": [
+                    { "key": "Origin", "value": "{{frontend_origin}}" },
+                    { "key": "Accept", "value": "application/json" }
+                ],
+                "url": "{{base_url}}/api/v1/services"
+            }
+        }
+    ]
+}
