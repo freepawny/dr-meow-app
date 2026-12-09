@@ -43,6 +43,7 @@ class ServiceController extends Controller
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('services', 'public');
         }
+
         $service = Service::create($data);
 
         return $this->success($service, 'Service created successfully', 201);

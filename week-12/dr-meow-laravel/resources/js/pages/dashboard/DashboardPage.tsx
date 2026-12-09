@@ -2,7 +2,14 @@
    IMPORTS & UTILITIES
    ========================================================================== */
 import React, { useCallback, useEffect, useState } from "react";
-import { AlertCircle, ImageOff, LogOut, RefreshCw, Trash2 } from "lucide-react";
+import {
+    AlertCircle,
+    ImageOff,
+    LogOut,
+    Pencil,
+    RefreshCw,
+    Trash2,
+} from "lucide-react";
 import Button from "@/components/Button";
 import Badge from "@/components/Badge";
 import LoginForm from "@/features/auth/LoginForm";
@@ -26,6 +33,9 @@ export const DashboardPage: React.FC = () => {
     const [services, setServices] = useState<BackendService[]>([]);
     const [loadingList, setLoadingList] = useState(false);
     const [listError, setListError] = useState<string | null>(null);
+    const [editingService, setEditingService] = useState<BackendService | null>(
+        null,
+    );
 
     const loadServices = useCallback(async (activeToken: string) => {
         setLoadingList(true);
@@ -59,11 +69,20 @@ export const DashboardPage: React.FC = () => {
         sessionStorage.removeItem(TOKEN_STORAGE_KEY);
         setToken("");
         setServices([]);
+        setEditingService(null);
+    };
+
+    const handleEdit = (service: BackendService): void => {
+        setEditingService(service);
+        window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     const handleDelete = async (id: string): Promise<void> => {
         try {
             await deleteService(id, token);
+            if (editingService?.id === id) {
+                setEditingService(null);
+            }
             await loadServices(token);
         } catch (err: unknown) {
             setListError(
@@ -84,7 +103,7 @@ export const DashboardPage: React.FC = () => {
             </main>
         );
     }
-
+    
     return (
         <main className="min-h-screen overflow-x-clip bg-surface-grey px-4 py-8">
             <div className="mx-auto flex w-full max-w-[1140px] flex-col gap-8">
@@ -121,7 +140,12 @@ export const DashboardPage: React.FC = () => {
 
                 <ServiceUploadForm
                     token={token}
-                    onSuccess={() => void loadServices(token)}
+                    editingService={editingService}
+                    onCancelEdit={() => setEditingService(null)}
+                    onSuccess={() => {
+                        setEditingService(null);
+                        void loadServices(token);
+                    }}
                 />
 
                 <section
@@ -202,7 +226,20 @@ export const DashboardPage: React.FC = () => {
                                             )}
                                         </div>
 
-                                        <div className="flex justify-end pt-2">
+                                        <div className="flex justify-end gap-2 pt-2">
+                                            <Button
+                                                type="button"
+                                                size="small"
+                                                variantStyle="outline"
+                                                onClick={() =>
+                                                    handleEdit(service)
+                                                }
+                                                leftIcon={
+                                                    <Pencil className="size-4" />
+                                                }
+                                            >
+                                                Edit
+                                            </Button>
                                             <Button
                                                 type="button"
                                                 size="small"

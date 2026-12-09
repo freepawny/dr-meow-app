@@ -1,9 +1,9 @@
 # Sprint Pertemuan 12 (Sprint 10): File Management (File Storage & File Upload)
 
-- **Status:** Aktif (`week-12/dr-meow-laravel/`)
-- **Sumber Peta General:** [`../target-per-pertemuan.md`](../target-per-pertemuan.md) (Pertemuan 12: Sprint 10)
+- **Status:** Selesai (`week-12/dr-meow-laravel/`)
+- **Sumber Peta General:** [`../milestone/target-per-pertemuan.md`](../milestone/target-per-pertemuan.md) (Pertemuan 12: Sprint 10)
 - **Sumber Modul Referensi:** [`../../modul/week12.html`](../../modul/week12.html) (Pertemuan 12 — File Storage & File Upload)
-- **Prasyarat Wajib:** Baca [`../../AGENTS.md`](../../AGENTS.md), [`../ARCHITECTURE.md`](../ARCHITECTURE.md), [`../blueprint/README.md`](../blueprint/README.md), dan [`../specs/03-api-and-database-contract.md`](../specs/03-api-and-database-contract.md) sebelum mengubah kode di `week-12/dr-meow-laravel/`.
+- **Prasyarat Wajib:** Baca [`../../AGENTS.md`](../../AGENTS.md), [`../ARCHITECTURE.md`](../ARCHITECTURE.md), [`../blueprint/README.md`](../blueprint/README.md), dan [`../specs/README.md`](../specs/README.md) sebelum mengubah kode di `week-12/dr-meow-laravel/`.
 
 ---
 
@@ -31,11 +31,11 @@ Berdasarkan inspeksi terhadap kondisi akhir `week-11/dr-meow-laravel/` sebagai b
 - [x] `ServiceController`, `ServiceRequest`, dan `App\Models\Service` sudah menggunakan arsitektur atomik dan envelope JSON standar (`success`, `message`, `data`, `errors`).
 
 ### Perlu Dikerjakan pada Pertemuan 12
-- [ ] **Siapkan Direktori Snapshot:** Salin `week-11/dr-meow-laravel/` menjadi `week-12/dr-meow-laravel/` (tanpa mengubah folder `week-11/` lama) dan jalankan `php artisan storage:link`.
-- [ ] **Database & Model (`Task 01`):** Buat migration penambahan kolom `image` (`nullable`) pada tabel `services` dan perbarui `app/Models/Service.php` (`$fillable` + `image_url`).
-- [ ] **Upload & Validasi Backend (`Task 02` & `Task 03`):** Perbarui `ServiceRequest` dengan aturan validasi file (`image`, `max:2048`) dan `ServiceController` untuk memproses `$request->file('image')->store('services', 'public')` serta membersihkan file lama di `Storage::disk('public')` saat update/delete.
-- [ ] **Form Upload & Tampilan Gambar (`Task 02` & `Task 04`):** Tambahkan input file (`multipart/form-data` via `FormData`) dan tampilkan gambar layanan (`image_url`) pada antarmuka React (`resources/js/`).
-- [ ] **Automated QA & Koleksi Postman:** Tambahkan `tests/Feature/ServiceFileUploadTest.php` (`Storage::fake('public')` & `UploadedFile::fake()`) serta koleksi Postman `DrMeow-Week12-FileUpload` untuk demo *end-to-end*, pastikan seluruh tes lama (CRUD & JWT) tetap lulus 100%.
+- [x] **Siapkan Direktori Snapshot:** Salin `week-11/dr-meow-laravel/` menjadi `week-12/dr-meow-laravel/` (tanpa mengubah folder `week-11/` lama) dan jalankan `php artisan storage:link`.
+- [x] **Database & Model (`Task 01`):** Buat migration penambahan kolom `image` (`nullable`) pada tabel `services` dan perbarui `app/Models/Service.php` (`$fillable` + `image_url`).
+- [x] **Upload & Validasi Backend (`Task 02` & `Task 03`):** Perbarui `ServiceRequest` dengan aturan validasi file (`image`, `max:2048`) dan `ServiceController` untuk memproses `$request->file('image')->store('services', 'public')` serta membersihkan file lama di `Storage::disk('public')` saat update/delete.
+- [x] **Form Upload & Tampilan Gambar (`Task 02` & `Task 04`):** Tambahkan input file (`multipart/form-data` via `FormData`) dan tampilkan gambar layanan (`image_url`) pada antarmuka React (`resources/js/`).
+- [x] **Automated QA & Koleksi Postman:** Tambahkan `tests/Feature/ServiceFileUploadTest.php` (`Storage::fake('public')` & `UploadedFile::fake()`) serta koleksi Postman `DrMeow-Week12-FileUpload` untuk demo *end-to-end*, pastikan seluruh tes lama (CRUD & JWT) tetap lulus 100%.
 
 ---
 
@@ -66,9 +66,9 @@ Berdasarkan inspeksi terhadap kondisi akhir `week-11/dr-meow-laravel/` sebagai b
 
 ## 5. Checklist Sebelum Commit Pertemuan 12 (*Definition of Done*)
 
-- [ ] Migration kolom `image` tersedia dan berhasil dijalankan (`php artisan migrate`).
-- [ ] `php artisan storage:link` aktif sehingga `public/storage` terhubung ke `storage/app/public`.
-- [ ] Form menerima input file (`multipart/form-data`), file divalidasi (`required|image|max:2048`), file tersimpan di storage, path tersimpan di database, dan gambar tampil di halaman.
-- [ ] Seluruh pemeriksaan pada *Verification Gate* di [`../../AGENTS.md`](../../AGENTS.md) lulus 100% (`.\vendor\bin\phpunit -c phpunit.xml`, `.\vendor\bin\pint --test`, `npx tsc --noEmit`, `npm run build`).
-- [ ] Ke-8 skenario uji Postman terverifikasi dan koleksi di `postman/` mutakhir.
-- [ ] File hasil upload uji coba di `storage/app/public/services/` tidak ikut ter-commit ke Git (pastikan ter-ignore di `.gitignore`), `.env` tidak ter-commit, dan kontribusi kedua anggota tercatat rapi di Git.
+- [x] Migration kolom `image` tersedia dan berhasil dijalankan (`php artisan migrate`).
+- [x] `php artisan storage:link` aktif sehingga `public/storage` terhubung ke `storage/app/public`.
+- [x] Form menerima input file (`multipart/form-data`), file divalidasi (`required|image|max:2048`), file tersimpan di storage, path tersimpan di database, dan gambar tampil di halaman.
+- [x] Seluruh pemeriksaan pada *Verification Gate* di [`../../AGENTS.md`](../../AGENTS.md) lulus 100% (`.\vendor\bin\phpunit -c phpunit.xml`, `.\vendor\bin\pint --test`, `npx tsc --noEmit`, `npm run build`).
+- [x] Ke-8 skenario uji Postman terverifikasi dan koleksi di `postman/` mutakhir.
+- [x] File hasil upload uji coba di `storage/app/public/services/` tidak ikut ter-commit ke Git (pastikan ter-ignore di `.gitignore`), `.env` tidak ter-commit, dan kontribusi kedua anggota tercatat rapi di Git.

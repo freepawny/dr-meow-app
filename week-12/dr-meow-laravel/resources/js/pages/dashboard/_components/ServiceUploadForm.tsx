@@ -1,11 +1,12 @@
 /* ==========================================================================
    IMPORTS & UTILITIES
    ========================================================================== */
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AlertCircle, Upload } from "lucide-react";
 import Button from "@/components/Button";
 import { ApiError } from "@/services/api";
-import { createService } from "@/services/serviceApi";
+import { createService, updateService } from "@/services/serviceApi";
+import type { BackendService } from "@/services/types";
 
 /* ==========================================================================
    TYPES & INTERFACES
@@ -13,22 +14,38 @@ import { createService } from "@/services/serviceApi";
 export interface ServiceUploadFormProps {
     /** Active JWT bearer token for authenticated upload request. */
     token: string;
-    /** Callback invoked after a service is successfully uploaded. */
+    /** Service currently being edited; null/undefined creates a new service. */
+    editingService?: BackendService | null;
+    /** Callback invoked when user cancels edit mode. */
+    onCancelEdit?: () => void;
+    /** Callback invoked after a service is successfully uploaded or updated. */
     onSuccess: () => void;
 }
 
 type ServiceCategory = "grooming" | "hotel" | "clinic" | "styling";
 
+const VALID_CATEGORIES: ServiceCategory[] = [
+    "grooming",
+    "hotel",
+    "clinic",
+    "styling",
+];
+
 /* ==========================================================================
    MAIN COMPONENT
    ========================================================================== */
 /**
- * Admin form for creating a new service with a multipart/form-data image upload.
+ * Admin form for creating or updating a service with a multipart/form-data image upload.
  */
 export const ServiceUploadForm: React.FC<ServiceUploadFormProps> = ({
     token,
+    editingService = null,
+    onCancelEdit,
     onSuccess,
 }) => {
+    const fileInputRef = useRef<HTMLInputElement | null>(null);
+    const isEditing = Boolean(editingService);
+
     const [name, setName] = useState("");
     const [category, setCategory] = useState<ServiceCategory>("grooming");
     const [price, setPrice] = useState("");
@@ -41,6 +58,33 @@ export const ServiceUploadForm: React.FC<ServiceUploadFormProps> = ({
     const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>(
         {},
     );
+
+    useEffect(() => {
+        setErrorMessage(null);
+        setFieldErrors({});
+        setImageFile(null);
+        if (fileInputRef.current) {
+            fileInputRef.current.value = "";
+        }
+
+        if (editingService) {
+            const matchedCategory = VALID_CATEGORIES.includes(
+                editingService.category as ServiceCategory,
+            )
+                ? (editingService.category as ServiceCategory)
+                : "grooming";
+            setName(editingService.name);
+            setCategory(matchedCategory);
+            setPrice(String(editingService.base_price));
+            setDescription(editingService.description ?? "");
+            setSuccessMessage(null);
+        } else {
+            setName("");
+            setCategory("grooming");
+            setPrice("");
+            setDescription("");
+        }
+    }, [editingService]);
 
     useEffect(() => {
         if (!imageFile) {
@@ -82,13 +126,22 @@ export const ServiceUploadForm: React.FC<ServiceUploadFormProps> = ({
                 formData.append("image", imageFile);
             }
 
-            await createService(formData, token);
-            setName("");
-            setCategory("grooming");
-            setPrice("");
-            setDescription("");
+            if (editingService) {
+                await updateService(editingService.id, formData, token);
+                setSuccessMessage("Layanan berhasil diperbarui.");
+            } else {
+                await createService(formData, token);
+                setName("");
+                setCategory("grooming");
+                setPrice("");
+                setDescription("");
+                setSuccessMessage("Layanan dan gambar berhasil diunggah.");
+            }
+
             setImageFile(null);
-            setSuccessMessage("Layanan dan gambar berhasil diunggah.");
+            if (fileInputRef.current) {
+                fileInputRef.current.value = "";
+            }
             onSuccess();
         } catch (err: unknown) {
             if (err instanceof ApiError) {
@@ -110,17 +163,21 @@ export const ServiceUploadForm: React.FC<ServiceUploadFormProps> = ({
         }
     };
 
+    const activePreviewUrl = previewUrl ?? editingService?.image_url ?? null;
+
     return (
         <section
-            aria-label="Form Upload Layanan"
+            aria-label={isEditing ? "Form Edit Layanan" : "Form Upload Layanan"}
             className="rounded-xl border border-grey-200 bg-surface-white p-6 shadow-sm"
         >
             <h2 className="font-quicksand text-xl font-bold text-primary-700">
-                Tambah Layanan & Upload Gambar
+                {isEditing
+                    ? `Edit Layanan: ${editingService?.name ?? ""}`
+                    : "Tambah Layanan & Upload Gambar"}
             </h2>
             <p className="mt-1 font-nunito text-sm text-grey-500">
                 Format gambar JPG/PNG/WebP, ukuran maksimal 2 MB
-                (`multipart/form-data`).
+                (multipart/form-data).
             </p>
 
             <form
@@ -239,9 +296,12 @@ export const ServiceUploadForm: React.FC<ServiceUploadFormProps> = ({
                         htmlFor="svc-image"
                         className="text-sm font-bold text-primary-700"
                     >
-                        Gambar Layanan (Wajib, maks. 2 MB)
+                        {isEditing
+                            ? "Gambar Layanan (Opsional — biarkan kosong untuk mempertahankan gambar lama)"
+                            : "Gambar Layanan (Wajib, maks. 2 MB)"}
                     </label>
                     <input
+                        ref={fileInputRef}
                         id="svc-image"
                         type="file"
                         accept="image/*"
@@ -254,16 +314,27 @@ export const ServiceUploadForm: React.FC<ServiceUploadFormProps> = ({
                             {fieldErrors.image[0]}
                         </p>
                     )}
-                    {previewUrl && (
+                    {activePreviewUrl && (
                         <img
-                            src={previewUrl}
+                            src={activePreviewUrl}
                             alt="Preview gambar layanan"
                             className="mt-2 h-40 w-full max-w-xs rounded-lg border border-grey-200 object-cover"
                         />
                     )}
                 </div>
 
-                <div className="flex justify-end">
+                <div className="flex justify-end gap-2">
+                    {isEditing && onCancelEdit && (
+                        <Button
+                            type="button"
+                            size="medium"
+                            variantStyle="outline"
+                            onClick={onCancelEdit}
+                            disabled={submitting}
+                        >
+                            Batal Edit
+                        </Button>
+                    )}
                     <Button
                         type="submit"
                         size="medium"
@@ -273,8 +344,10 @@ export const ServiceUploadForm: React.FC<ServiceUploadFormProps> = ({
                         leftIcon={<Upload className="size-4" />}
                     >
                         {submitting
-                            ? "Mengunggah..."
-                            : "Simpan & Upload Layanan"}
+                            ? "Menyimpan..."
+                            : isEditing
+                              ? "Simpan Perubahan"
+                              : "Simpan & Upload Layanan"}
                     </Button>
                 </div>
             </form>

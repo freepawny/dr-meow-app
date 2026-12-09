@@ -55,13 +55,13 @@ Sebelum memodifikasi file masing-masing, kedua anggota mengunci kontrak antarmuk
 - `config/filesystems.php` *(hanya bila perlu penyesuaian konfigurasi disk `public`)*
 
 ### Checklist Tugas Anggota 1
-- [ ] Siapkan ringkasan konsep untuk demo: alur *file upload* (`User → Select File → Upload → Laravel Request → Storage`), perbedaan tanggung jawab **Database vs File Storage**, serta fungsi `file()`, `store()`, dan `storage:link`.
-- [ ] Buat migration `add_image_to_services_table` dengan `$table->string('image')->nullable();` dan jalankan `php artisan migrate`.
-- [ ] Perbarui `app/Models/Service.php`: tambahkan `'image'` ke `$fillable` serta tambahkan accessor/appends `image_url` yang mengembalikan `asset('storage/' . $this->image)` bila `image` tidak kosong.
-- [ ] Perbarui `app/Http/Requests/ServiceRequest.php` dengan aturan validasi `image` (`required|image|max:2048` saat `POST`, `nullable|image|max:2048` saat `PUT`/`PATCH`).
-- [ ] Perbarui `app/Http/Controllers/Api/ServiceController.php`: terima file lewat `$request->file('image')`, simpan ke disk `public` dengan `->store('services', 'public')`, simpan path ke kolom `image`, dan hapus file lama via `Storage::disk('public')->delete(...)` saat update gambar baru atau `destroy()`.
-- [ ] Jalankan `php artisan storage:link` dan pastikan `.gitignore` tidak melacak file upload lokal di `storage/app/public/services/`.
-- [ ] Commit & push ke branch `feat/week12-file-storage-backend`.
+- [x] Siapkan ringkasan konsep untuk demo: alur *file upload* (`User → Select File → Upload → Laravel Request → Storage`), perbedaan tanggung jawab **Database vs File Storage**, serta fungsi `file()`, `store()`, dan `storage:link`.
+- [x] Buat migration `add_image_to_services_table` dengan `$table->string('image')->nullable();` dan jalankan `php artisan migrate`.
+- [x] Perbarui `app/Models/Service.php`: tambahkan `'image'` ke `$fillable` serta tambahkan accessor/appends `image_url` yang mengembalikan `asset('storage/' . $this->image)` bila `image` tidak kosong.
+- [x] Perbarui `app/Http/Requests/ServiceRequest.php` dengan aturan validasi `image` (`required|image|max:2048` saat `POST`, `nullable|image|max:2048` saat `PUT`/`PATCH`).
+- [x] Perbarui `app/Http/Controllers/Api/ServiceController.php`: terima file lewat `$request->file('image')`, simpan ke disk `public` dengan `->store('services', 'public')`, simpan path ke kolom `image`, dan hapus file lama via `Storage::disk('public')->delete(...)` saat update gambar baru atau `destroy()`.
+- [x] Jalankan `php artisan storage:link` dan pastikan `.gitignore` tidak melacak file upload lokal di `storage/app/public/services/`.
+- [x] Commit & push ke branch `feat/week12-file-storage-backend`.
 
 ---
 
@@ -78,13 +78,13 @@ Sebelum memodifikasi file masing-masing, kedua anggota mengunci kontrak antarmuk
 - `tests/Feature/ServiceFileUploadTest.php` & pembaruan `tests/Feature/MasterDataValidationTest.php`
 
 ### Checklist Tugas Anggota 2
-- [ ] Perbarui tipe `Service` di `resources/js/services/types.ts` dengan properti opsional `image?: string | null` dan `image_url?: string | null`.
-- [ ] Perbarui `resources/js/services/api.ts` dan `serviceApi.ts` agar mendukung pengiriman `FormData` (`multipart/form-data`) tanpa menimpa header `Content-Type` secara manual.
-- [ ] Bangun / lengkapi input upload gambar (`<input type="file" accept="image/*" />`) dengan tampilan pesan error validasi (`422`) serta tampilkan gambar layanan (`<img src={service.image_url} alt={service.name} />`) pada UI halaman layanan (`PricingCard.tsx` / halaman manajemen layanan).
-- [ ] Buat `tests/Feature/ServiceFileUploadTest.php` menggunakan `Storage::fake('public')` & `UploadedFile::fake()` untuk menguji skenario upload valid (`201`), tanpa file (`422`), non-gambar (`422`), ukuran > 2048 KB (`422`), update gambar, dan hapus layanan beserta file fisiknya.
-- [ ] Pastikan `tests/Feature/MasterDataValidationTest.php` tetap selaras dengan aturan baru sehingga seluruh test regresi CRUD & JWT lulus 100%.
-- [ ] Buat & verifikasi ke-8 skenario uji pada `postman/DrMeow-Week12-FileUpload.postman_collection.json` serta jalankan seluruh *Verification Gate* di [`../../AGENTS.md`](../../AGENTS.md) (`phpunit`, `pint`, `tsc --noEmit`, `npm run build`).
-- [ ] Commit & push ke branch `feat/week12-file-ui-testing`.
+- [x] Perbarui tipe `Service` di `resources/js/services/types.ts` dengan properti opsional `image?: string | null` dan `image_url?: string | null`.
+- [x] Perbarui `resources/js/services/api.ts` dan `serviceApi.ts` agar mendukung pengiriman `FormData` (`multipart/form-data`) tanpa menimpa header `Content-Type` secara manual.
+- [x] Bangun / lengkapi input upload gambar (`<input type="file" accept="image/*" />`) dengan tampilan pesan error validasi (`422`) serta tampilkan gambar layanan (`<img src={service.image_url} alt={service.name} />`) pada UI halaman layanan (`PricingCard.tsx` / halaman manajemen layanan).
+- [x] Buat `tests/Feature/ServiceFileUploadTest.php` menggunakan `Storage::fake('public')` & `UploadedFile::fake()` untuk menguji skenario upload valid (`201`), tanpa file (`422`), non-gambar (`422`), ukuran > 2048 KB (`422`), update gambar, dan hapus layanan beserta file fisiknya.
+- [x] Pastikan `tests/Feature/MasterDataValidationTest.php` tetap selaras dengan aturan baru sehingga seluruh test regresi CRUD & JWT lulus 100%.
+- [x] Buat & verifikasi ke-8 skenario uji pada `postman/DrMeow-Week12-FileUpload.postman_collection.json` serta jalankan seluruh *Verification Gate* di [`../../AGENTS.md`](../../AGENTS.md) (`phpunit`, `pint`, `tsc --noEmit`, `npm run build`).
+- [x] Commit & push ke branch `feat/week12-file-ui-testing`.
 
 ---
 

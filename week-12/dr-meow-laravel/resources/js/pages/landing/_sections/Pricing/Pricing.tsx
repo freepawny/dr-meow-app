@@ -17,6 +17,7 @@ import {
     getGroomingData,
     PENITIPAN_DATA
 } from "./constants";
+import { ApiError } from "@/services/api";
 import { getServices } from "@/services/serviceApi";
 import type { BackendService } from "@/services/types";
 
@@ -56,11 +57,16 @@ export const Pricing: React.FC<PricingProps> = ({
         setLoading(true);
         setError(null);
         try {
-            const response = await getServices(true);
+            const savedToken =
+                sessionStorage.getItem("dr_meow_admin_jwt") ?? undefined;
+            const response = await getServices(true, savedToken);
             if (response.data && Array.isArray(response.data)) {
                 setBackendServices(response.data);
             }
         } catch (err: unknown) {
+            if (err instanceof ApiError && err.status === 401) {
+                return;
+            }
             const msg =
                 err instanceof Error
                     ? err.message

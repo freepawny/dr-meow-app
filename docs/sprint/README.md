@@ -1,6 +1,6 @@
 # Indeks Sprint & Pembagian Tugas Mingguan (`sprint/`)
 
-Folder ini mengelola alur sprint mingguan **tim 2 anggota** yang diturunkan dari silabus statis mata kuliah ([`../target-per-pertemuan.md`](../target-per-pertemuan.md)) serta menunjuk direktori *snapshot* `week-XX` yang sedang aktif dikerjakan. Berbeda dengan aturan arsitektur tetap di [`../../AGENTS.md`](../../AGENTS.md) dan [`../ARCHITECTURE.md`](../ARCHITECTURE.md), isi folder ini **dinamis per pertemuan**.
+Folder ini mengelola alur sprint mingguan **tim 2 anggota** yang diturunkan dari silabus statis mata kuliah pada [`../milestone/`](../milestone/) ([`target-per-pertemuan.md`](../milestone/target-per-pertemuan.md)) serta menunjuk direktori *snapshot* `week-XX` yang sedang aktif dikerjakan. Berbeda dengan aturan arsitektur tetap di [`../../AGENTS.md`](../../AGENTS.md) dan [`../ARCHITECTURE.md`](../ARCHITECTURE.md), isi folder ini **dinamis per pertemuan**.
 
 ---
 
@@ -18,14 +18,14 @@ Folder ini mengelola alur sprint mingguan **tim 2 anggota** yang diturunkan dari
 | **Pertemuan 9 (Sprint 07)** | `[x]` Selesai | `week-9/dr-meow-laravel/` | *(Arsip mingguan)* | — | Migrasi Laravel, skema migration, Eloquent `$fillable`, & CRUD DB. |
 | **Pertemuan 10 (Sprint 08)** | `[x]` Selesai | `week-10/dr-meow-laravel/` | *(Catatan historis di `week-10/`)* | [`week-10/PEMBAGIAN-TUGAS-WEEK-10.md`](../../week-10/PEMBAGIAN-TUGAS-WEEK-10.md) | Controller standar, Routing RESTful, `FormRequest` validation (`422`), & uji Postman. |
 | **Pertemuan 11 (Sprint 09)** | `[x]` Selesai | `week-11/dr-meow-laravel/` | [`sprint-pertemuan-11.md`](./sprint-pertemuan-11.md) | [`pembagian-pertemuan-11.md`](./pembagian-pertemuan-11.md) | **Build Secure API (JWT Authentication):** `POST /api/login`, guard `auth:api`, JSON `401`, & pengujian Postman/PHPUnit. |
-| **Pertemuan 12 (Sprint 10)** | `[ ]` **AKTIF** | **`week-12/dr-meow-laravel/`** | [`sprint-pertemuan-12.md`](./sprint-pertemuan-12.md) | [`pembagian-pertemuan-12.md`](./pembagian-pertemuan-12.md) | **File Management (File Storage & File Upload):** migration `image`, upload `multipart/form-data`, validasi `required\|image\|max:2048`, `storage:link`, & tampilan gambar. |
+| **Pertemuan 12 (Sprint 10)** | `[x]` Selesai | `week-12/dr-meow-laravel/` | [`sprint-pertemuan-12.md`](./sprint-pertemuan-12.md) | [`pembagian-pertemuan-12.md`](./pembagian-pertemuan-12.md) | **File Management (File Storage & File Upload):** migration `image`, upload `multipart/form-data`, validasi `required\|image\|max:2048`, `storage:link`, & tampilan gambar. |
 | **Pertemuan 13+ (Lanjutan)** | `[ ]` Belum Tersedia | `week-13/` *(menyusul)* | `sprint-pertemuan-13.md` *(menyusul)* | `pembagian-pertemuan-13.md` *(menyusul)* | Integrasi lanjutan, testing menyeluruh, atau persiapan rilis/demo akhir. |
 
 ---
 
 ## Hierarki 3 Tingkat & Prosedur Transisi Snapshot
 
-1. **Peta General ([`../target-per-pertemuan.md`](../target-per-pertemuan.md)):** Sumber resmi target dan rubrik evaluasi tiap pertemuan.
+1. **Peta General ([`../milestone/`](../milestone/) — [`target-per-pertemuan.md`](../milestone/target-per-pertemuan.md)):** Sumber resmi target dan rubrik evaluasi tiap pertemuan.
 2. **Sprint Per Pertemuan (`docs/sprint/sprint-pertemuan-<N>.md`):** Menurunkan target pertemuan `<N>` menjadi audit status kode terkini, peta file target di `week-<N>/dr-meow-laravel/`, skenario uji wajib, dan *quality gate*.
 3. **Pembagian Anggota (`docs/sprint/pembagian-pertemuan-<N>.md`):** Memecah sprint menjadi **2 sub-sprint paralel** (*zero merge conflict* dengan kepemilikan file terpisah).
 
@@ -39,7 +39,7 @@ Folder ini mengelola alur sprint mingguan **tim 2 anggota** yang diturunkan dari
 
 ## Instruksi Wajib untuk AI Agent
 
-1. **Identifikasi Pertemuan & Direktori Aktif:** Selalu baca tabel **Status & Checklist Pertemuan** di atas untuk menemukan baris **`[ ] AKTIF`** beserta direktori kerjanya (saat ini `week-12/dr-meow-laravel/`). Jangan menyentuh folder `week-*` lama.
-2. **Baca Pasangan Dokumen Sprint Aktif:** Baca [`sprint-pertemuan-12.md`](./sprint-pertemuan-12.md) dan [`pembagian-pertemuan-12.md`](./pembagian-pertemuan-12.md) sebelum merencanakan perubahan.
+1. **Identifikasi Pertemuan & Direktori Aktif:** Selalu baca tabel **Status & Checklist Pertemuan** di atas untuk menemukan baris **`[ ] AKTIF`** beserta direktori kerja `<active-week>/dr-meow-laravel/` terkait. Jangan menyentuh folder `week-*` lama.
+2. **Baca Pasangan Dokumen Sprint Aktif:** Baca `sprint-pertemuan-<N>.md` dan `pembagian-pertemuan-<N>.md` yang sesuai sebelum merencanakan perubahan.
 3. **Tanyakan Peran Anggota Sebelum Coding:** Sebelum menulis atau mengubah kode fitur, **tanyakan kepada user** sedang mengerjakan peran **Anggota 1** atau **Anggota 2** agar hanya menyentuh file milik peran tersebut.
 4. **Update Status Setelah Verifikasi:** Setelah seluruh checklist terpenuhi dan lulus *Verification Gate* pada [`../../AGENTS.md`](../../AGENTS.md), perbarui checklist pada file sprint dan tabel status di dokumen ini.

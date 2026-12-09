@@ -1,9 +1,9 @@
 # Sprint Pertemuan 11 (Sprint 09): Build Secure DR. MEOWW API (JWT Authentication)
 
 - **Status:** Selesai (`week-11/dr-meow-laravel/`)
-- **Sumber Peta General:** [`../target-per-pertemuan.md`](../target-per-pertemuan.md) (Pertemuan 11: Sprint 09)
+- **Sumber Peta General:** [`../milestone/target-per-pertemuan.md`](../milestone/target-per-pertemuan.md) (Pertemuan 11: Sprint 09)
 - **Panduan Langkah Detail Lokal:** [`../../week-11/dr-meow-laravel/LANGKAH-PERTEMUAN-11.md`](../../week-11/dr-meow-laravel/LANGKAH-PERTEMUAN-11.md)
-- **Prasyarat Wajib:** Baca [`../../AGENTS.md`](../../AGENTS.md), [`../ARCHITECTURE.md`](../ARCHITECTURE.md), [`../blueprint/README.md`](../blueprint/README.md), dan [`../specs/03-api-and-database-contract.md`](../specs/03-api-and-database-contract.md) sebelum mengubah kode di `week-11/dr-meow-laravel/`.
+- **Prasyarat Wajib:** Baca [`../../AGENTS.md`](../../AGENTS.md), [`../ARCHITECTURE.md`](../ARCHITECTURE.md), [`../blueprint/README.md`](../blueprint/README.md), dan [`../specs/README.md`](../specs/README.md) sebelum mengubah kode di `week-11/dr-meow-laravel/`.
 
 ---
 
