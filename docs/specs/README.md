@@ -1,21 +1,13 @@
-# Indeks Spesifikasi dan Kontrak Teknis (`specs/`) — DR. MEOWW Web Application
+# Spesifikasi Produk, Arsitektur Informasi & Kontrak Teknis (`DR. MEOWW`)
 
-Direktori ini mengelola seluruh kontrak teknis dan spesifikasi aktif yang bersifat mandiri (*self-contained*) sebagai acuan resmi pengembangan proyek.
-
-> **Korelasi Langsung Antar-Dokumen:** Standar arsitektur dan batasan layer proyek ditetapkan pada [`../ARCHITECTURE.md`](../ARCHITECTURE.md), sedangkan kontrak antarmuka, skema data, dan aturan validasi terpusat di direktori ini.
+Direktori ini berisi tiga dokumen spesifikasi terpisah berdasarkan prinsip *Separation of Concerns* sebagai acuan resmi pengembangan aplikasi web **DR. MEOWW**.
 
 ---
 
-## Dokumen Spesifikasi Aktif
+## Peta Dokumen
 
-| Dokumen | Status | Cakupan |
-| :--- | :---: | :--- |
-| [03-api-and-database-contract.md](./03-api-and-database-contract.md) | Aktif | Kontrak REST API, HTTP status code, envelope JSON standar, autentikasi JWT, aturan validasi FormRequest, dan skema database relasional. |
-
----
-
-## Aturan Tata Kelola dan Pengarsipan
-
-1. **Penambahan Dokumen Spesifikasi:** Berkas spesifikasi tambahan hanya dibuat apabila proyek secara eksplisit memerlukan dokumentasi domain, produk, atau cakupan fungsional tersendiri.
-2. **Pembaruan Terkendali:** Perbarui dokumen kontrak terkait di direktori ini terlebih dahulu sebelum mengubah skema, antarmuka, payload, atau aturan error agar dokumentasi dan implementasi tetap sinkron.
-3. **Pengarsipan (`_archived/`):** Pindahkan dokumen spesifikasi yang sudah usang atau tergantikan ke [`./_archived/README.md`](./_archived/README.md) agar AI agent tidak memperlakukan spesifikasi lama sebagai kebutuhan aktif.
+| No | Dokumen | Cakupan Utama | Batasan Tanggung Jawab |
+| :--- | :--- | :--- | :--- |
+| **01** | [01-prd.md](./01-prd.md) | **Product Requirements Document (*WHAT & WHY*)** — Profil bisnis multi-cabang, 5 peran pengguna dan hak akses, katalog layanan serta tarif resmi, aturan klinis dan transaksi, kebutuhan fungsional (`P0`/`P1`) beserta *acceptance criteria*, kebutuhan non-fungsional, strategi *Adapter Pattern*, dan batasan ruang lingkup. | Tidak memuat URL route, nama tabel database, daftar endpoint REST API, maupun spesifikasi layout antarmuka. |
+| **02** | [02-information-architecture.md](./02-information-architecture.md) | **Information Architecture & UX Specification** — Pengelompokan *layout shell*, *design system* acuan, *sitemap* hierarkis, *user flows* utama, inventaris 18 layar (`Screen ID`, rute, aktor, prioritas), serta spesifikasi data, aksi, dan *edge states* per layar. | Tidak memuat skema SQL/migration, implementasi controller backend, maupun logika bisnis internal server. |
+| **03** | [03-api-and-database-contract.md](./03-api-and-database-contract.md) | **Kontrak REST API, Skema Database & Matriks *Screen-to-API* (*HOW*)** — Standar HTTP header dan envelope JSON, pemetaan status HTTP, skema ERD relasional, aturan validasi `FormRequest` dan kolom historis, daftar endpoint publik dan terproteksi RBAC, kontrak *Adapter Pattern*, serta pemetaan setiap layar ke endpoint API. | Mengacu pada aturan bisnis di `01-prd.md` dan daftar layar di `02-information-architecture.md`. |
