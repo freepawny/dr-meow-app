@@ -36,8 +36,12 @@ class ServiceController extends Controller
     {
         $data = $this->mapData($request->validated(), true);
         if (empty($data['id'])) {
-            $slug = Str::slug($data['name']);
-            $data['id'] = $slug !== '' ? $slug : ('service-'.Str::random(6));
+            $baseSlug = Str::slug($data['name']) ?: 'service';
+            $candidate = $baseSlug;
+            while (Service::where('id', $candidate)->exists()) {
+                $candidate = $baseSlug.'-'.Str::lower(Str::random(4));
+            }
+            $data['id'] = $candidate;
         }
 
         if ($request->hasFile('image')) {
