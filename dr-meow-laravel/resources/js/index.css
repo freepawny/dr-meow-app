@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Quicksand:wght@300..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,wght@9..144,100,500;9..144,100,600;9..144,100,700&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@300..700&display=swap");
 
 @import "tailwindcss";
 
@@ -119,6 +119,8 @@
     /* ==========================================================================
      3. TYPOGRAPHY
      ========================================================================== */
+    --font-display: "Fraunces", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     --font-nunito: "Nunito", sans-serif;
     --font-dynapuff: "DynaPuff", cursive;
     --font-quicksand: "Quicksand", -apple-system, Roboto, Helvetica, sans-serif;
@@ -170,4 +172,18 @@
      ========================================================================== */
     --spacing-container: 1140px;
     --spacing-px-mobile: 24px;
+}
+
+::selection {
+    background-color: var(--color-primary-100);
+    color: var(--color-primary-900);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-primary-400);
+    outline-offset: 2px;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
 }

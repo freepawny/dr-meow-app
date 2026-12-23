@@ -134,19 +134,23 @@ export interface BackendCustomer {
 }
 
 /**
- * Payload for creating a customer record.
+ * Payload for creating or updating a customer record (matches CustomerRequest).
  */
 export interface CustomerInput {
     /** Optional customer identifier override. */
     customer_id?: string;
     /** Full name of the pet owner. */
     name: string;
-    /** Customer phone/WhatsApp number. */
-    phone_number: string;
+    /** Customer phone/WhatsApp number expected by CustomerRequest. */
+    phone?: string;
+    /** Legacy phone_number alias. */
+    phone_number?: string;
+    /** Optional customer email address. */
+    email?: string | null;
     /** Preferred schedule timestamp in ISO format. */
-    schedule: string;
+    schedule?: string | null;
     /** Home or delivery address. */
-    address: string;
+    address?: string | null;
     /**
      * Whether customer opted in for notification alerts.
      * @defaultValue false
@@ -182,7 +186,7 @@ export interface BackendCat {
 }
 
 /**
- * Payload for creating a cat record linked to a customer.
+ * Payload for creating or updating a cat record linked to a customer (matches CatRequest).
  */
 export interface CatInput {
     /** Optional cat identifier override. */
@@ -191,14 +195,20 @@ export interface CatInput {
     customer_id: string;
     /** Cat's name. */
     name: string;
-    /** Body weight in kg. */
-    weight: number;
-    /** Cat breed or lineage. */
-    breeds: string;
+    /** Body weight in kg expected by CatRequest. */
+    weight_kg?: number | null;
+    /** Legacy weight alias. */
+    weight?: number;
+    /** Cat breed expected by CatRequest. */
+    breed?: string | null;
+    /** Legacy breeds alias. */
+    breeds?: string;
+    /** Optional cat age in years. */
+    age_years?: number | null;
     /** Optional vital body temperature in °C. */
     vital_temperature?: number | null;
     /** Temperament category descriptor. */
-    tempramen: string;
+    tempramen?: string | null;
     /** Clinical medical history or pre-existing conditions. */
     medical_history?: string | null;
     /** URL of recent picture documentation. */

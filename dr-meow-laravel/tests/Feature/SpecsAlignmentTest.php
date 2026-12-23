@@ -179,4 +179,38 @@ class SpecsAlignmentTest extends TestCase
             ->assertStatus(201)
             ->assertJsonPath('data.branch_id', 'sukun');
     }
+
+    public function test_register_creates_customer_and_user_and_returns_jwt_201(): void
+    {
+        $this->postJson('/api/register', [
+            'name' => 'Nadia Pelanggan',
+            'phone' => '081234567890',
+            'email' => 'nadia.register@drmeow.test',
+            'address' => 'Jl. Soekarno Hatta No. 15, Malang',
+            'password' => 'secret123',
+            'password_confirmation' => 'secret123',
+            'preference_notification' => true,
+        ])
+            ->assertStatus(201)
+            ->assertJsonPath('success', true)
+            ->assertJsonPath('user.role', 'customer')
+            ->assertJsonPath('user.email', 'nadia.register@drmeow.test')
+            ->assertJsonStructure(['access_token', 'token_type', 'expires_in', 'user' => ['id', 'customer_id', 'role']]);
+
+        $this->assertDatabaseHas('customers', ['email' => 'nadia.register@drmeow.test']);
+        $this->assertDatabaseHas('users', ['email' => 'nadia.register@drmeow.test', 'role' => 'customer']);
+    }
+
+    public function test_register_with_invalid_payload_returns_422(): void
+    {
+        $this->postJson('/api/register', [
+            'name' => '',
+            'email' => 'not-an-email',
+            'password' => '123',
+            'password_confirmation' => '456',
+        ])
+            ->assertStatus(422)
+            ->assertJsonPath('success', false)
+            ->assertJsonStructure(['errors' => ['name', 'phone', 'email', 'address', 'password']]);
+    }
 }
