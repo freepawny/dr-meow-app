@@ -1,39 +1,63 @@
-# Week 04 — Sprint 03: Connect to an API (Backend Deliverable)
+# DR. MEOWW — Cat Grooming, Daycare & Health Care Services
 
-## Bobot task dan hasil backend
+Monorepo aplikasi **DR. MEOWW** yang sudah dipisahkan antara frontend SPA dan backend API agar siap di-deploy ke **Vercel** (frontend) dan **Railway / Render** (backend).
 
-1. **Connect to API:** backend menyediakan endpoint HTTP yang dapat dipanggil frontend.
-2. **Display API Data:** backend mengirim data layanan dalam JSON terstruktur; frontend yang merendernya ke DOM.
-3. **Handle API State:** backend mengembalikan HTTP status dan format error konsisten. Status loading berada di sisi pemanggil (frontend), bukan di backend.
+## Struktur Folder
 
-Folder ini sengaja belum menggunakan MVC/OOP kompleks. Fokusnya adalah kontrak API dan response HTTP.
-
-## Endpoint
-
-- `GET /api/services.php` — daftar layanan.
-- `GET /api/services.php?id=1` — satu layanan.
-- `GET /api/health.php` — pemeriksaan API.
-
-## Menjalankan dengan PHP built-in server
-
-Dari folder ini:
-
-```bash
-php -S 127.0.0.1:8004 -t public
+```text
+dr-meow-app/
+├── frontend/       # React 19 + TypeScript + Vite 8 + Tailwind v4 SPA (Vercel)
+├── backend/        # Laravel 13 REST API + JWT Auth + Dockerfile (Railway / Render)
+├── docs/           # Arsitektur, spesifikasi API, blueprint, dan catatan sprint
+├── postman/        # Koleksi Postman untuk pengujian endpoint API
+├── AGENTS.md       # Protokol kerja dan command verifikasi
+└── README.md
 ```
 
-Tes:
+## Menjalankan Secara Lokal
 
-```bash
-curl -i http://127.0.0.1:8004/api/health.php
-curl -i http://127.0.0.1:8004/api/services.php
-curl -i "http://127.0.0.1:8004/api/services.php?id=1"
+### 1. Backend (`backend/`)
+```powershell
+cd backend
+composer install
+Copy-Item .env.example .env
+php artisan key:generate
+php artisan jwt:secret
+php artisan migrate --seed
+php artisan serve --host=127.0.0.1 --port=8000
 ```
 
-## Uji dengan Bruno
+### 2. Frontend (`frontend/`)
+```powershell
+cd frontend
+npm install
+Copy-Item .env.example .env
+npm run dev
+```
 
-Gunakan base URL `http://127.0.0.1:8004`. Import file request dari folder `bruno/` atau buat request GET sesuai endpoint di atas.
+Frontend dev server berjalan di `http://localhost:5173` dan otomatis terhubung ke `http://127.0.0.1:8000/api/v1`.
 
-## Batasan
+## Panduan Deploy
 
-Data masih statis dan hanya untuk kontrak API. Tidak ada database, booking, payment, autentikasi, atau frontend di folder ini.
+### A. Deploy Backend ke Railway / Render (Docker)
+1. Buat project baru dari repo GitHub `freepawny/dr-meow-app` (branch `main`).
+2. Atur **Root Directory** ke `backend` (otomatis menggunakan `backend/Dockerfile`).
+3. Set Environment Variables minimal:
+   - `APP_ENV=production`
+   - `APP_DEBUG=false`
+   - `APP_KEY=` (generate dengan `php artisan key:generate --show`)
+   - `JWT_SECRET=` (generate acak 32+ karakter)
+   - `APP_URL=https://<domain-backend-anda>`
+   - `CORS_ALLOWED_ORIGINS=https://<domain-vercel-anda>`
+4. Pastikan database SQLite/PostgreSQL/MySQL terhubung dan jalankan seeder bila butuh akun awal (`php artisan db:seed --class=BranchSeeder`, `UserSeeder`).
+
+### B. Deploy Frontend ke Vercel
+1. Di [vercel.com](https://vercel.com), klik **Add New → Project** dan pilih repo `freepawny/dr-meow-app` (branch `main`).
+2. Atur konfigurasi build:
+   - **Root Directory**: `frontend`
+   - **Framework Preset**: `Vite`
+   - **Build Command**: `npm run build`
+   - **Output Directory**: `dist`
+3. Tambahkan Environment Variable:
+   - `VITE_API_BASE_URL=https://<domain-backend-anda>/api/v1`
+4. Klik **Deploy**. File `frontend/vercel.json` sudah menangani rewrite SPA React Router (`/login`, `/register`, `/portal`, `/dashboard`).
